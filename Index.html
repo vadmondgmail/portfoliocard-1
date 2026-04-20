@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфолио дизайнера карточек Wildberries & Ozon</title>
+  <meta name="description" content="Портфолио дизайнера карточек товаров для Wildberries и Ozon: обложки, инфографика и серии слайдов для маркетплейсов." />
+  <style>
+    :root {
+      --bg: #f3f1ee;
+      --bg-soft: #ece8e3;
+      --surface: #ffffff;
+      --surface-2: #f7f5f2;
+      --surface-dark: #141414;
+      --surface-dark-2: #1d1d1d;
+      --text: #121212;
+      --text-soft: #6f6a64;
+      --text-inverse: #f4f2ef;
+      --line: rgba(18, 18, 18, 0.08);
+      --line-strong: rgba(18, 18, 18, 0.12);
+      --line-inverse: rgba(255, 255, 255, 0.12);
+      --radius-xl: 32px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --container: 1440px;
+      --gutter: 24px;
+      --section-space: 28px;
+      --shadow-soft: 0 0 0 1px rgba(18,18,18,0.03);
+      --transition: 260ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--container));
+      margin: 0 auto;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .section {
+      padding: 18px 0;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-card.dark {
+      background: var(--surface-dark);
+      color: var(--text-inverse);
+      border-color: var(--line-inverse);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--text-soft);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(6px);
+    }
+
+    .dark .eyebrow {
+      color: rgba(244, 242, 239, 0.7);
+      border-color: var(--line-inverse);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      margin: 10px 0 0;
+      font-size: clamp(26px, 3vw, 48px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+    }
+
+    .section-note {
+      max-width: 360px;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-soft);
+    }
+
+    .dark .section-note {
+      color: rgba(244, 242, 239, 0.7);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 14px 0 0;
+      background: linear-gradient(to bottom, rgba(243, 241, 238, 0.9), rgba(243, 241, 238, 0.65), rgba(243, 241, 238, 0));
+      backdrop-filter: blur(8px);
+    }
+
+    .header-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.62);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--surface-dark);
+      color: var(--text-inverse);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav a {
+      padding: 10px 12px;
+      border-radius: 999px;
+      color: var(--text-soft);
+      font-size: 14px;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav a:hover {
+      background: rgba(18,18,18,0.05);
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 18px;
+      border-radius: 999px;
+      transition: transform var(--transition), background var(--transition), color var(--transition), border-color var(--transition), opacity var(--transition);
+      font-size: 15px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-dark {
+      background: var(--surface-dark);
+      color: var(--text-inverse);
+      border: 1px solid transparent;
+    }
+
+    .btn-dark:hover {
+      background: #202020;
+    }
+
+    .btn-light {
+      background: rgba(255,255,255,0.7);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn-light:hover {
+      background: #fff;
+    }
+
+    .hero {
+      padding-top: 18px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #f8f6f3 0%, #f0ece7 100%);
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius-xl) + 4px);
+      padding: 34px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gutter);
+      align-items: center;
+    }
+
+    .hero-copy {
+      grid-column: span 6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      margin: 16px 0 14px;
+      font-size: clamp(34px, 6.3vw, 86px);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      font-weight: 650;
+      max-width: 8.5ch;
+    }
+
+    .hero-text {
+      max-width: 520px;
+      margin: 0;
+      color: var(--text-soft);
+      font-size: clamp(16px, 1.55vw, 18px);
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-preview {
+      grid-column: span 6;
+      min-height: 560px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .floating-card {
+      position: absolute;
+      border-radius: 30px;
+      background: var(--surface);
+      border: 1px solid rgba(18,18,18,0.08);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .floating-card.dark {
+      background: var(--surface-dark);
+      border-color: rgba(255,255,255,0.1);
+      color: var(--text-inverse);
+    }
+
+    .floating-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .fc-a {
+      width: 310px;
+      height: 420px;
+      left: 6%;
+      top: 10%;
+      transform: rotate(-8deg);
+    }
+
+    .fc-b {
+      width: 320px;
+      height: 450px;
+      right: 8%;
+      top: 6%;
+      transform: rotate(7deg);
+    }
+
+    .fc-c {
+      width: 360px;
+      height: 250px;
+      left: 20%;
+      bottom: 6%;
+      transform: rotate(-2deg);
+    }
+
+    .mock-topbar {
+      height: 46px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dark .mock-topbar,
+    .floating-card.dark .mock-topbar {
+      border-bottom-color: rgba(255,255,255,0.08);
+    }
+
+    .mock-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mock-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(18,18,18,0.16);
+    }
+
+    .floating-card.dark .mock-dots span {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .mock-body {
+      padding: 16px;
+      height: calc(100% - 46px);
+      display: grid;
+      gap: 14px;
+    }
+
+    .product-cover {
+      border-radius: 22px;
+      background: linear-gradient(180deg, #ffffff, #f1ece5);
+      border: 1px solid rgba(18,18,18,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .floating-card.dark .product-cover {
+      background: linear-gradient(180deg, #212121, #181818);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    .cover-portrait {
+      aspect-ratio: 4 / 5;
+    }
+
+    .cover-square {
+      aspect-ratio: 1 / 1;
+    }
+
+    .cover-landscape {
+      aspect-ratio: 16 / 9;
+    }
+
+    .product-shape {
+      position: absolute;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #c9b29f, #9f8069);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22);
+    }
+
+    .product-shape.alt {
+      background: linear-gradient(180deg, #b5c1cb, #7e96aa);
+    }
+
+    .product-shape.dark-alt {
+      background: linear-gradient(180deg, #dfd2bf, #bca084);
+    }
+
+    .shape-bottle {
+      width: 34%;
+      height: 54%;
+      left: 33%;
+      top: 20%;
+      border-radius: 26px;
+    }
+
+    .shape-jar {
+      width: 42%;
+      height: 38%;
+      left: 29%;
+      top: 34%;
+      border-radius: 26px;
+    }
+
+    .shape-box {
+      width: 44%;
+      height: 52%;
+      left: 28%;
+      top: 24%;
+      border-radius: 18px;
+    }
+
+    .label-chip {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(18,18,18,0.06);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #4b4742;
+    }
+
+    .floating-card.dark .label-chip {
+      background: rgba(255,255,255,0.08);
+      color: rgba(244,242,239,0.88);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    .mock-lines {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mock-lines span {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(18,18,18,0.08);
+    }
+
+    .mock-lines span:nth-child(1) { width: 78%; }
+    .mock-lines span:nth-child(2) { width: 62%; }
+    .mock-lines span:nth-child(3) { width: 48%; }
+
+    .floating-card.dark .mock-lines span {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-mini {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid rgba(18,18,18,0.06);
+    }
+
+    .stat-mini strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-mini span {
+      display: block;
+      margin-top: 6px;
+      color: var(--text-soft);
+      font-size: 12px;
+    }
+
+    .cases-wrap {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .case-card {
+      grid-column: span 6;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .case-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+    }
+
+    .case-card.dark {
+      background: var(--surface-dark);
+      color: var(--text-inverse);
+      border-color: var(--line-inverse);
+    }
+
+    .case-card.large {
+      grid-column: span 7;
+    }
+
+    .case-card.small {
+      grid-column: span 5;
+    }
+
+    .case-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--text-soft);
+      font-size: 12px;
+      background: rgba(0,0,0,0.02);
+    }
+
+    .case-card.dark .meta-pill {
+      color: rgba(244,242,239,0.72);
+      border-color: rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .case-title {
+      margin: 0;
+      font-size: clamp(20px, 2vw, 30px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+    }
+
+    .case-sub {
+      margin: 8px 0 0;
+      color: var(--text-soft);
+      font-size: 15px;
+      line-height: 1.45;
+      max-width: 44ch;
+    }
+
+    .case-card.dark .case-sub {
+      color: rgba(244,242,239,0.68);
+    }
+
+    .icon-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      display: inline-grid;
+      place-items: center;
+      color: var(--text);
+      flex-shrink: 0;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+      background: rgba(255,255,255,0.55);
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    .case-card.dark .icon-btn {
+      color: var(--text-inverse);
+      border-color: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .case-gallery {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(180px, 33%);
+      gap: 14px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .case-gallery::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      scroll-snap-align: start;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(18,18,18,0.06);
+      background: var(--surface-2);
+      min-width: 0;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .slide:hover {
+      transform: translateY(-2px);
+      border-color: rgba(18,18,18,0.12);
+    }
+
+    .case-card.dark .slide {
+      background: var(--surface-dark-2);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    .slide-art {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+    }
+
+    .slide.square .slide-art {
+      aspect-ratio: 1 / 1;
+    }
+
+    .slide-copy {
+      padding: 12px 12px 14px;
+      background: rgba(255,255,255,0.7);
+      border-top: 1px solid rgba(18,18,18,0.05);
+    }
+
+    .case-card.dark .slide-copy {
+      background: rgba(255,255,255,0.03);
+      border-top-color: rgba(255,255,255,0.08);
+    }
+
+    .slide-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .case-card.dark .slide-label {
+      color: rgba(244,242,239,0.62);
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.3;
+      font-weight: 500;
+    }
+
+    .art-bg-1 { background: linear-gradient(180deg, #f6efe6, #ead8c4); }
+    .art-bg-2 { background: linear-gradient(180deg, #edf2f6, #d4dde6); }
+    .art-bg-3 { background: linear-gradient(180deg, #f5f3f0, #e7e1d7); }
+    .art-bg-4 { background: linear-gradient(180deg, #e9efe9, #d5e0d3); }
+    .art-bg-5 { background: linear-gradient(180deg, #f2ecea, #e2d5d1); }
+    .art-bg-dark { background: linear-gradient(180deg, #222, #171717); }
+
+    .art-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.14) 1px, transparent 1px);
+      background-size: 42px 42px;
+      opacity: 0.35;
+    }
+
+    .art-grid.dark {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    }
+
+    .slide-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(18,18,18,0.06);
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #4c4844;
+    }
+
+    .dark-badge {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.88);
+    }
+
+    .product-obj {
+      position: absolute;
+      z-index: 2;
+      background: linear-gradient(180deg, #cfb59e, #9b7a62);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22);
+    }
+
+    .product-obj.blue {
+      background: linear-gradient(180deg, #bdcad5, #8097ab);
+    }
+
+    .product-obj.green {
+      background: linear-gradient(180deg, #ced8c7, #95a58f);
+    }
+
+    .product-obj.rose {
+      background: linear-gradient(180deg, #dfc4c0, #b38f89);
+    }
+
+    .bottle {
+      width: 28%;
+      height: 52%;
+      border-radius: 28px;
+      left: 36%;
+      top: 21%;
+    }
+
+    .jar {
+      width: 38%;
+      height: 34%;
+      border-radius: 24px;
+      left: 31%;
+      top: 39%;
+    }
+
+    .box {
+      width: 34%;
+      height: 48%;
+      border-radius: 18px;
+      left: 33%;
+      top: 25%;
+    }
+
+    .mini-card {
+      position: absolute;
+      z-index: 2;
+      border-radius: 18px;
+      border: 1px solid rgba(18,18,18,0.06);
+      background: rgba(255,255,255,0.76);
+      backdrop-filter: blur(8px);
+      padding: 10px;
+    }
+
+    .mini-card.dark {
+      background: rgba(0,0,0,0.24);
+      border-color: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.92);
+    }
+
+    .mini-lines {
+      display: grid;
+      gap: 6px;
+    }
+
+    .mini-lines span {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(18,18,18,0.09);
+    }
+
+    .mini-card.dark .mini-lines span {
+      background: rgba(255,255,255,0.14);
+    }
+
+    .mini-lines span:nth-child(1) { width: 64px; }
+    .mini-lines span:nth-child(2) { width: 52px; }
+    .mini-lines span:nth-child(3) { width: 36px; }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .scroll-hint {
+      color: var(--text-soft);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .case-card.dark .scroll-hint {
+      color: rgba(244,242,239,0.62);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(18,18,18,0.12);
+    }
+
+    .case-card.dark .dots span {
+      background: rgba(255,255,255,0.16);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .info-card {
+      grid-column: span 4;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .info-card.dark {
+      background: var(--surface-dark);
+      color: var(--text-inverse);
+      border-color: var(--line-inverse);
+    }
+
+    .info-title {
+      margin: 12px 0 10px;
+      font-size: clamp(20px, 2vw, 30px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+    }
+
+    .info-text,
+    .info-list li {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-soft);
+    }
+
+    .dark .info-text,
+    .dark .info-list li,
+    .info-card.dark .info-text,
+    .info-card.dark .info-list li {
+      color: rgba(244,242,239,0.7);
+    }
+
+    .info-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .info-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .info-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(18,18,18,0.35);
+      transform: translateY(-50%);
+    }
+
+    .info-card.dark .info-list li::before {
+      background: rgba(255,255,255,0.34);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .step-index {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-dark);
+      color: var(--text-inverse);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .step-title {
+      margin: 18px 0 8px;
+      font-size: 24px;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .step-text {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .contact-card {
+      padding: 30px;
+      border-radius: calc(var(--radius-xl) + 2px);
+      background: var(--surface-dark);
+      border: 1px solid var(--line-inverse);
+      color: var(--text-inverse);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--gutter);
+      align-items: start;
+    }
+
+    .contact-title {
+      margin: 14px 0 12px;
+      font-size: clamp(28px, 4vw, 52px);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      max-width: 9ch;
+    }
+
+    .contact-text {
+      margin: 0;
+      color: rgba(244,242,239,0.72);
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: 44ch;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .contact-link:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .contact-link small {
+      display: block;
+      color: rgba(244,242,239,0.58);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .contact-link strong {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .footer {
+      padding: 20px 0 34px;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--text-soft);
+      font-size: 13px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10,10,10,0.52);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: min(1120px, 100%);
+      max-height: min(88vh, 940px);
+      overflow: hidden;
+      background: #f5f2ee;
+      border: 1px solid rgba(18,18,18,0.08);
+      border-radius: 30px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+
+    .modal-view {
+      position: relative;
+      padding: 18px;
+      border-right: 1px solid rgba(18,18,18,0.08);
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #f8f6f3, #eee8e1);
+    }
+
+    .modal-art {
+      width: min(100%, 560px);
+      aspect-ratio: 4 / 5;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(18,18,18,0.06);
+      background: #fff;
+      position: relative;
+    }
+
+    .modal-side {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-title {
+      margin: 8px 0 0;
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .modal-sub {
+      margin: 12px 0 0;
+      color: var(--text-soft);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .modal-close {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(18,18,18,0.08);
+      background: rgba(255,255,255,0.7);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-thumbs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .thumb {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(18,18,18,0.08);
+      background: #fff;
+      aspect-ratio: 4 / 5;
+      position: relative;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .thumb.active {
+      border-color: rgba(18,18,18,0.18);
+      transform: translateY(-1px);
+    }
+
+    .thumb button {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      display: block;
+    }
+
+    .modal-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 22px;
+    }
+
+    .modal-nav .btn-light {
+      background: rgba(255,255,255,0.9);
+    }
+
+    @media (max-width: 1180px) {
+      .hero-copy,
+      .hero-preview {
+        grid-column: span 12;
+      }
+
+      .hero-preview {
+        min-height: 460px;
+        margin-top: 12px;
+      }
+
+      .fc-a {
+        left: 3%;
+      }
+
+      .fc-b {
+        right: 3%;
+      }
+
+      .info-card {
+        grid-column: span 6;
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-grid,
+      .modal-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-view {
+        min-height: 420px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(18,18,18,0.08);
+      }
+    }
+
+    @media (max-width: 920px) {
+      :root {
+        --gutter: 18px;
+      }
+
+      .header-shell {
+        flex-wrap: wrap;
+      }
+
+      .nav {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .case-card,
+      .case-card.large,
+      .case-card.small,
+      .info-card {
+        grid-column: span 12;
+      }
+
+      .case-gallery {
+        grid-auto-columns: minmax(210px, 72%);
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --radius-xl: 26px;
+        --radius-lg: 22px;
+      }
+
+      .container {
+        width: min(calc(100% - 20px), var(--container));
+      }
+
+      .hero-card,
+      .section-card,
+      .contact-card,
+      .case-card,
+      .info-card,
+      .step {
+        padding: 20px;
+      }
+
+      .hero-preview {
+        min-height: 360px;
+      }
+
+      .fc-a {
+        width: 210px;
+        height: 290px;
+        top: 6%;
+      }
+
+      .fc-b {
+        width: 220px;
+        height: 300px;
+        top: 0;
+      }
+
+      .fc-c {
+        width: 250px;
+        height: 170px;
+        left: 14%;
+        bottom: 2%;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .case-gallery {
+        grid-auto-columns: minmax(220px, 84%);
+        gap: 12px;
+      }
+
+      .slide-copy {
+        padding: 10px 10px 12px;
+      }
+
+      .modal {
+        padding: 10px;
+      }
+
+      .modal-panel {
+        border-radius: 24px;
+      }
+
+      .modal-view,
+      .modal-side {
+        padding: 14px;
+      }
+
+      .modal-thumbs {
+        gap: 8px;
+      }
+
+      .contact-link {
+        padding: 14px 16px;
+      }
+
+      .footer-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .site-header {
+        padding-top: 10px;
+      }
+
+      .header-shell {
+        border-radius: 20px;
+        padding: 12px;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+      }
+
+      .nav a {
+        padding: 9px 10px;
+        font-size: 13px;
+      }
+
+      .btn {
+        min-height: 48px;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        max-width: 10ch;
+      }
+
+      .hero-preview {
+        min-height: 320px;
+      }
+
+      .fc-a {
+        width: 180px;
+        height: 250px;
+        left: -2%;
+      }
+
+      .fc-b {
+        width: 184px;
+        height: 256px;
+        right: -1%;
+      }
+
+      .fc-c {
+        width: 210px;
+        height: 145px;
+        left: 15%;
+      }
+
+      .case-top {
+        flex-direction: column;
+      }
+
+      .icon-btn {
+        width: 44px;
+        height: 44px;
+      }
+
+      .case-gallery {
+        grid-auto-columns: minmax(215px, 88%);
+      }
+
+      .modal-thumbs {
+        grid-template-columns: repeat(5, 92px);
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-shell">
+        <a href="#top" class="brand" aria-label="На главную">
+          <div class="brand-mark">AK</div>
+          <div class="brand-copy">
+            <p class="brand-title">Алина Ковалева</p>
+            <p class="brand-subtitle">Дизайнер карточек WB / Ozon</p>
+          </div>
+        </a>
+
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="#cases">Кейсы</a>
+          <a href="#about">Обо мне</a>
+          <a href="#services">Услуги</a>
+          <a href="#process">Процесс</a>
+          <a href="#contact">Контакты</a>
+        </nav>
+
+        <a class="btn btn-dark" href="#contact">Связаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow">Portfolio · WB / Ozon</span>
+              <h1 class="hero-title">Дизайнер карточек для Wildberries &amp; Ozon</h1>
+              <p class="hero-text">
+                Обложки, инфографика и серии слайдов для маркетплейсов.
+                Помогаю собрать аккуратную, понятную и визуально сильную подачу товара.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#cases" class="btn btn-dark">Смотреть кейсы</a>
+                <a href="#contact" class="btn btn-light">Обсудить проект</a>
+              </div>
+
+              <div class="stats-strip">
+                <div class="stat-mini">
+                  <strong>60+</strong>
+                  <span>серий карточек</span>
+                </div>
+                <div class="stat-mini">
+                  <strong>WB</strong>
+                  <span>обложки и инфографика</span>
+                </div>
+                <div class="stat-mini">
+                  <strong>Ozon</strong>
+                  <span>визуальные наборы слайдов</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-preview" aria-hidden="true">
+              <article class="floating-card fc-a">
+                <div class="mock-topbar">
+                  <div class="mock-dots"><span></span><span></span><span></span></div>
+                  <span class="eyebrow">WB</span>
+                </div>
+                <div class="mock-body">
+                  <div class="product-cover cover-portrait">
+                    <span class="label-chip">Обложка</span>
+                    <div class="product-shape shape-bottle"></div>
+                  </div>
+                  <div class="mock-lines">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="floating-card dark fc-b">
+                <div class="mock-topbar">
+                  <div class="mock-dots"><span></span><span></span><span></span></div>
+                  <span class="eyebrow">Ozon</span>
+                </div>
+                <div class="mock-body">
+                  <div class="product-cover cover-portrait">
+                    <span class="label-chip">Инфографика</span>
+                    <div class="product-shape alt shape-box"></div>
+                  </div>
+                  <div class="mock-lines">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="floating-card fc-c">
+                <div class="mock-topbar">
+                  <div class="mock-dots"><span></span><span></span><span></span></div>
+                  <span class="eyebrow">Серия</span>
+                </div>
+                <div class="mock-body">
+                  <div class="product-cover cover-landscape">
+                    <span class="label-chip">Детали</span>
+                    <div class="product-shape dark-alt shape-jar"></div>
+                  </div>
+                  <div class="mock-lines">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Главный раздел</span>
+              <h2 class="section-title">Кейсы</h2>
+            </div>
+            <p class="section-note">
+              Серии карточек для маркетплейсов с акцентом на обложку, преимущества, характеристики и детали продукта.
+            </p>
+          </div>
+
+          <div class="cases-wrap">
+            <article class="case-card large" data-case="0">
+              <div class="case-top">
+                <div>
+                  <div class="case-meta">
+                    <span class="meta-pill">Косметика</span>
+                    <span class="meta-pill">Wildberries</span>
+                  </div>
+                  <h3 class="case-title">Сыворотка для лица</h3>
+                  <p class="case-sub">Чистая обложка, мягкая инфографика и серия слайдов с преимуществами и составом.</p>
+                </div>
+                <button class="icon-btn open-case" aria-label="Открыть кейс Сыворотка для лица">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="case-gallery">
+                <div class="slide">
+                  <div class="slide-art art-bg-1">
+                    <div class="art-grid"></div>
+                    <span class="slide-badge">Обложка</span>
+                    <div class="product-obj bottle"></div>
+                    <div class="mini-card" style="right: 12px; bottom: 14px;">
+                      <div class="mini-lines"><span></span><span></span><span></span></div>
+                    </div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 01</div>
+                    <p class="slide-title">Премиальная подача товара</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-3">
+                    <span class="slide-badge">Преимущества</span>
+                    <div class="product-obj bottle"></div>
+                    <div class="mini-card" style="left: 12px; bottom: 16px;">
+                      <div class="mini-lines"><span></span><span></span><span></span></div>
+                    </div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 02</div>
+                    <p class="slide-title">Акценты на ключевых свойствах</p>
+                  </div>
+                </div>
+
+                <div class="slide square">
+                  <div class="slide-art art-bg-5">
+                    <span class="slide-badge">Состав</span>
+                    <div class="product-obj jar rose"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 03</div>
+                    <p class="slide-title">Понятный блок с характеристиками</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-1">
+                    <span class="slide-badge">Детали</span>
+                    <div class="product-obj bottle"></div>
+                    <div class="mini-card" style="right: 14px; top: 54px;">
+                      <div class="mini-lines"><span></span><span></span><span></span></div>
+                    </div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 04</div>
+                    <p class="slide-title">Подача текстуры и упаковки</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-3">
+                    <span class="slide-badge">Доп. слайд</span>
+                    <div class="product-obj box"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 05</div>
+                    <p class="slide-title">Финальный supporting visual</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slide-footer">
+                <span class="scroll-hint">Серия из 5 слайдов</span>
+                <div class="dots"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </article>
+
+            <article class="case-card small dark" data-case="1">
+              <div class="case-top">
+                <div>
+                  <div class="case-meta">
+                    <span class="meta-pill">Товары для дома</span>
+                    <span class="meta-pill">Ozon</span>
+                  </div>
+                  <h3 class="case-title">Органайзер для хранения</h3>
+                  <p class="case-sub">Контрастная серия с четкой структурой преимуществ и аккуратной предметной подачей.</p>
+                </div>
+                <button class="icon-btn open-case" aria-label="Открыть кейс Органайзер для хранения">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="case-gallery">
+                <div class="slide">
+                  <div class="slide-art art-bg-dark">
+                    <div class="art-grid dark"></div>
+                    <span class="slide-badge dark-badge">Обложка</span>
+                    <div class="product-obj blue box"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 01</div>
+                    <p class="slide-title">Темная чистая обложка</p>
+                  </div>
+                </div>
+
+                <div class="slide square">
+                  <div class="slide-art art-bg-2">
+                    <span class="slide-badge">Размеры</span>
+                    <div class="product-obj blue box"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 02</div>
+                    <p class="slide-title">Размерная инфографика</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-dark">
+                    <span class="slide-badge dark-badge">Преимущества</span>
+                    <div class="product-obj blue box"></div>
+                    <div class="mini-card dark" style="left: 12px; bottom: 16px;">
+                      <div class="mini-lines"><span></span><span></span><span></span></div>
+                    </div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 03</div>
+                    <p class="slide-title">Сильные стороны продукта</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-2">
+                    <span class="slide-badge">Комплектация</span>
+                    <div class="product-obj blue jar"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 04</div>
+                    <p class="slide-title">Понятный блок по набору</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-dark">
+                    <span class="slide-badge dark-badge">Доп. слайд</span>
+                    <div class="product-obj blue bottle"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 05</div>
+                    <p class="slide-title">Финальная визуальная поддержка</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slide-footer">
+                <span class="scroll-hint">Серия из 5 слайдов</span>
+                <div class="dots"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </article>
+
+            <article class="case-card small" data-case="2">
+              <div class="case-top">
+                <div>
+                  <div class="case-meta">
+                    <span class="meta-pill">Аксессуары</span>
+                    <span class="meta-pill">Wildberries</span>
+                  </div>
+                  <h3 class="case-title">Женская сумка</h3>
+                  <p class="case-sub">Минималистичная fashion-подача с упором на форму, детали и сценарии использования.</p>
+                </div>
+                <button class="icon-btn open-case" aria-label="Открыть кейс Женская сумка">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="case-gallery">
+                <div class="slide">
+                  <div class="slide-art art-bg-5">
+                    <span class="slide-badge">Обложка</span>
+                    <div class="product-obj rose jar"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 01</div>
+                    <p class="slide-title">Акцент на силуэт и материал</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-3">
+                    <span class="slide-badge">Преимущества</span>
+                    <div class="product-obj rose jar"></div>
+                    <div class="mini-card" style="right: 12px; bottom: 12px;">
+                      <div class="mini-lines"><span></span><span></span><span></span></div>
+                    </div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 02</div>
+                    <p class="slide-title">Краткая инфографика без перегруза</p>
+                  </div>
+                </div>
+
+                <div class="slide square">
+                  <div class="slide-art art-bg-5">
+                    <span class="slide-badge">Детали</span>
+                    <div class="product-obj rose box"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 03</div>
+                    <p class="slide-title">Фурнитура и внутренний объем</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-3">
+                    <span class="slide-badge">Размеры</span>
+                    <div class="product-obj rose bottle"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 04</div>
+                    <p class="slide-title">Размерная структура</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-5">
+                    <span class="slide-badge">Доп. слайд</span>
+                    <div class="product-obj rose jar"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 05</div>
+                    <p class="slide-title">Сценарий использования</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slide-footer">
+                <span class="scroll-hint">Серия из 5 слайдов</span>
+                <div class="dots"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </article>
+
+            <article class="case-card large dark" data-case="3">
+              <div class="case-top">
+                <div>
+                  <div class="case-meta">
+                    <span class="meta-pill">Электроника</span>
+                    <span class="meta-pill">Ozon</span>
+                  </div>
+                  <h3 class="case-title">Беспроводные наушники</h3>
+                  <p class="case-sub">Лаконичная технологичная серия: контраст, характеристики, сценарии и компактная инфографика.</p>
+                </div>
+                <button class="icon-btn open-case" aria-label="Открыть кейс Беспроводные наушники">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="case-gallery">
+                <div class="slide">
+                  <div class="slide-art art-bg-dark">
+                    <div class="art-grid dark"></div>
+                    <span class="slide-badge dark-badge">Обложка</span>
+                    <div class="product-obj green jar"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 01</div>
+                    <p class="slide-title">Сильная обложка на темном фоне</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-4">
+                    <span class="slide-badge">Звук</span>
+                    <div class="product-obj green box"></div>
+                    <div class="mini-card" style="left: 12px; bottom: 12px;">
+                      <div class="mini-lines"><span></span><span></span><span></span></div>
+                    </div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 02</div>
+                    <p class="slide-title">Преимущества продукта</p>
+                  </div>
+                </div>
+
+                <div class="slide square">
+                  <div class="slide-art art-bg-dark">
+                    <span class="slide-badge dark-badge">Характеристики</span>
+                    <div class="product-obj green bottle"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 03</div>
+                    <p class="slide-title">Блок с ключевыми параметрами</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-4">
+                    <span class="slide-badge">Комплектация</span>
+                    <div class="product-obj green jar"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 04</div>
+                    <p class="slide-title">Что входит в набор</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-dark">
+                    <span class="slide-badge dark-badge">Доп. слайд</span>
+                    <div class="product-obj green box"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 05</div>
+                    <p class="slide-title">Сценарий ежедневного использования</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slide-footer">
+                <span class="scroll-hint">Серия из 5 слайдов</span>
+                <div class="dots"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </article>
+
+            <article class="case-card large" data-case="4">
+              <div class="case-top">
+                <div>
+                  <div class="case-meta">
+                    <span class="meta-pill">Текстиль</span>
+                    <span class="meta-pill">Wildberries</span>
+                  </div>
+                  <h3 class="case-title">Постельное белье</h3>
+                  <p class="case-sub">Спокойная домашняя эстетика, тактильность материалов и мягкая визуальная система серии.</p>
+                </div>
+                <button class="icon-btn open-case" aria-label="Открыть кейс Постельное белье">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="case-gallery">
+                <div class="slide">
+                  <div class="slide-art art-bg-3">
+                    <span class="slide-badge">Обложка</span>
+                    <div class="product-obj box"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 01</div>
+                    <p class="slide-title">Мягкая и чистая обложка</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-1">
+                    <span class="slide-badge">Ткань</span>
+                    <div class="product-obj jar"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 02</div>
+                    <p class="slide-title">Подача фактуры материала</p>
+                  </div>
+                </div>
+
+                <div class="slide square">
+                  <div class="slide-art art-bg-3">
+                    <span class="slide-badge">Размеры</span>
+                    <div class="product-obj bottle"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 03</div>
+                    <p class="slide-title">Сетка размеров и комплект</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-1">
+                    <span class="slide-badge">Преимущества</span>
+                    <div class="product-obj box"></div>
+                    <div class="mini-card" style="right: 12px; bottom: 12px;">
+                      <div class="mini-lines"><span></span><span></span><span></span></div>
+                    </div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 04</div>
+                    <p class="slide-title">Акценты на свойствах ткани</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-3">
+                    <span class="slide-badge">Доп. слайд</span>
+                    <div class="product-obj jar"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 05</div>
+                    <p class="slide-title">Детали для финального выбора</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slide-footer">
+                <span class="scroll-hint">Серия из 5 слайдов</span>
+                <div class="dots"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </article>
+
+            <article class="case-card small" data-case="5">
+              <div class="case-top">
+                <div>
+                  <div class="case-meta">
+                    <span class="meta-pill">Детские товары</span>
+                    <span class="meta-pill">Ozon</span>
+                  </div>
+                  <h3 class="case-title">Набор для творчества</h3>
+                  <p class="case-sub">Серия со светлой подачей, дружелюбной инфографикой и понятной навигацией по содержанию набора.</p>
+                </div>
+                <button class="icon-btn open-case" aria-label="Открыть кейс Набор для творчества">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="case-gallery">
+                <div class="slide">
+                  <div class="slide-art art-bg-4">
+                    <span class="slide-badge">Обложка</span>
+                    <div class="product-obj green box"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 01</div>
+                    <p class="slide-title">Ясная первая карточка</p>
+                  </div>
+                </div>
+
+                <div class="slide square">
+                  <div class="slide-art art-bg-2">
+                    <span class="slide-badge">Состав набора</span>
+                    <div class="product-obj blue jar"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 02</div>
+                    <p class="slide-title">Что входит в комплект</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-4">
+                    <span class="slide-badge">Преимущества</span>
+                    <div class="product-obj green bottle"></div>
+                    <div class="mini-card" style="left: 12px; bottom: 12px;">
+                      <div class="mini-lines"><span></span><span></span><span></span></div>
+                    </div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 03</div>
+                    <p class="slide-title">Подача пользы продукта</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-2">
+                    <span class="slide-badge">Возраст</span>
+                    <div class="product-obj blue box"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 04</div>
+                    <p class="slide-title">Условия и рекомендации</p>
+                  </div>
+                </div>
+
+                <div class="slide">
+                  <div class="slide-art art-bg-4">
+                    <span class="slide-badge">Доп. слайд</span>
+                    <div class="product-obj green jar"></div>
+                  </div>
+                  <div class="slide-copy">
+                    <div class="slide-label">Слайд 05</div>
+                    <p class="slide-title">Дополнительная поддержка выбора</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slide-footer">
+                <span class="scroll-hint">Серия из 5 слайдов</span>
+                <div class="dots"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="info-grid">
+          <article class="info-card dark">
+            <span class="eyebrow">Обо мне</span>
+            <h2 class="info-title">Делаю карточки, которые выглядят собранно и помогают быстро считать ценность товара.</h2>
+            <p class="info-text">
+              Специализация — визуальные серии для Wildberries и Ozon:
+              от первой обложки до слайдов с преимуществами, характеристиками и деталями.
+            </p>
+          </article>
+
+          <article class="info-card" id="services">
+            <span class="eyebrow">Услуги</span>
+            <h2 class="info-title">Что делаю</h2>
+            <ul class="info-list">
+              <li>Обложки для карточек товара</li>
+              <li>Инфографика для маркетплейсов</li>
+              <li>Серии из 5–7 слайдов</li>
+              <li>Редизайн существующих карточек</li>
+              <li>Оформление под WB и Ozon</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <span class="eyebrow">Сроки / условия</span>
+            <h2 class="info-title">Коротко</h2>
+            <ul class="info-list">
+              <li>Первый концепт — от 1–2 дней</li>
+              <li>Полная серия — от 2–4 дней</li>
+              <li>Правки — по согласованному пакету</li>
+              <li>Работаю по ТЗ или помогаю собрать структуру</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Process</span>
+              <h2 class="section-title">Процесс</h2>
+            </div>
+            <p class="section-note">
+              Небольшой и понятный workflow, чтобы быстро собрать сильную серию карточек без перегруза.
+            </p>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <div class="step-index">01</div>
+              <h3 class="step-title">Бриф</h3>
+              <p class="step-text">Ниша, платформа, задачи, конкуренты и материалы по товару.</p>
+            </article>
+
+            <article class="step">
+              <div class="step-index">02</div>
+              <h3 class="step-title">Концепт</h3>
+              <p class="step-text">Собираю визуальное направление и первую обложку серии.</p>
+            </article>
+
+            <article class="step">
+              <div class="step-index">03</div>
+              <h3 class="step-title">Серия</h3>
+              <p class="step-text">Делаю остальные слайды: преимущества, характеристики, детали.</p>
+            </article>
+
+            <article class="step">
+              <div class="step-index">04</div>
+              <h3 class="step-title">Финал</h3>
+              <p class="step-text">Подготавливаю итоговые файлы и аккуратную финальную выдачу.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-grid">
+            <div>
+              <span class="eyebrow">Contact</span>
+              <h2 class="contact-title">Связаться по проекту</h2>
+              <p class="contact-text">
+                Если нужен дизайнер карточек для Wildberries или Ozon —
+                напишите удобным способом. Можно прислать ТЗ, ссылку на товар или текущие карточки.
+              </p>
+
+              <div class="hero-actions">
+                <a class="btn btn-light" href="https://t.me/username" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+                <a class="btn btn-light" href="mailto:hello@example.com">Отправить Email</a>
+              </div>
+            </div>
+
+            <div class="contact-links">
+              <a class="contact-link" href="https://t.me/username" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <small>Telegram</small>
+                  <strong>@username</strong>
+                </div>
+                <span>↗</span>
+              </a>
+
+              <a class="contact-link" href="mailto:hello@example.com">
+                <div>
+                  <small>Email</small>
+                  <strong>hello@example.com</strong>
+                </div>
+                <span>↗</span>
+              </a>
+
+              <a class="contact-link" href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <small>Behance</small>
+                  <strong>behance.net/yourname</strong>
+                </div>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-row">
+        <span>Портфолио дизайнера карточек для маркетплейсов</span>
+        <span>Wildberries · Ozon</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="caseModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-view">
+        <div class="modal-art" id="modalArt"></div>
+      </div>
+
+      <div class="modal-side">
+        <div class="modal-top">
+          <div>
+            <span class="eyebrow" id="modalMeta">Кейс</span>
+            <h3 class="modal-title" id="modalTitle">Название кейса</h3>
+            <p class="modal-sub" id="modalDesc">Описание кейса</p>
+          </div>
+          <button class="modal-close" id="modalClose" aria-label="Закрыть">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-thumbs" id="modalThumbs"></div>
+
+        <div class="modal-nav">
+          <button class="btn btn-light" id="prevSlide">Назад</button>
+          <button class="btn btn-dark" id="nextSlide">Далее</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const casesData = [
+      {
+        title: "Сыворотка для лица",
+        meta: "Косметика · Wildberries",
+        desc: "Серия с мягкой premium-подачей: обложка, преимущества, состав, детали и дополнительный слайд.",
+        dark: false,
+        slides: [
+          { label: "Обложка", title: "Премиальная подача товара", bg: "art-bg-1", type: "bottle", accent: "" },
+          { label: "Преимущества", title: "Ключевые свойства", bg: "art-bg-3", type: "bottle", accent: "" },
+          { label: "Состав", title: "Характеристики и формула", bg: "art-bg-5", type: "jar", accent: "rose", square: true },
+          { label: "Детали", title: "Текстура и упаковка", bg: "art-bg-1", type: "bottle", accent: "" },
+          { label: "Доп. слайд", title: "Supporting visual", bg: "art-bg-3", type: "box", accent: "" }
+        ]
+      },
+      {
+        title: "Органайзер для хранения",
+        meta: "Товары для дома · Ozon",
+        desc: "Контрастная структурная серия для маркетплейса: размеры, преимущества, комплект и поддерживающий финальный слайд.",
+        dark: true,
+        slides: [
+          { label: "Обложка", title: "Темная обложка", bg: "art-bg-dark", type: "box", accent: "blue" },
+          { label: "Размеры", title: "Размерная инфографика", bg: "art-bg-2", type: "box", accent: "blue", square: true },
+          { label: "Преимущества", title: "Сильные стороны", bg: "art-bg-dark", type: "box", accent: "blue" },
+          { label: "Комплектация", title: "Блок по набору", bg: "art-bg-2", type: "jar", accent: "blue" },
+          { label: "Доп. слайд", title: "Финальный визуал", bg: "art-bg-dark", type: "bottle", accent: "blue" }
+        ]
+      },
+      {
+        title: "Женская сумка",
+        meta: "Аксессуары · Wildberries",
+        desc: "Fashion-серия с акцентом на силуэт, детали, преимущества и размерную структуру.",
+        dark: false,
+        slides: [
+          { label: "Обложка", title: "Силуэт и материал", bg: "art-bg-5", type: "jar", accent: "rose" },
+          { label: "Преимущества", title: "Краткая инфографика", bg: "art-bg-3", type: "jar", accent: "rose" },
+          { label: "Детали", title: "Фурнитура и объем", bg: "art-bg-5", type: "box", accent: "rose", square: true },
+          { label: "Размеры", title: "Размерная подача", bg: "art-bg-3", type: "bottle", accent: "rose" },
+          { label: "Доп. слайд", title: "Сценарий использования", bg: "art-bg-5", type: "jar", accent: "rose" }
+        ]
+      },
+      {
+        title: "Беспроводные наушники",
+        meta: "Электроника · Ozon",
+        desc: "Лаконичная технологичная серия с темной подачей и структурной инфографикой по характеристикам.",
+        dark: true,
+        slides: [
+          { label: "Обложка", title: "Технологичный первый экран", bg: "art-bg-dark", type: "jar", accent: "green" },
+          { label: "Звук", title: "Преимущества продукта", bg: "art-bg-4", type: "box", accent: "green" },
+          { label: "Характеристики", title: "Параметры и преимущества", bg: "art-bg-dark", type: "bottle", accent: "green", square: true },
+          { label: "Комплектация", title: "Что входит в набор", bg: "art-bg-4", type: "jar", accent: "green" },
+          { label: "Доп. слайд", title: "Ежедневный сценарий", bg: "art-bg-dark", type: "box", accent: "green" }
+        ]
+      },
+      {
+        title: "Постельное белье",
+        meta: "Текстиль · Wildberries",
+        desc: "Спокойная домашняя серия с мягкими фонами, тактильностью ткани и чистой структурой контента.",
+        dark: false,
+        slides: [
+          { label: "Обложка", title: "Мягкая обложка", bg: "art-bg-3", type: "box", accent: "" },
+          { label: "Ткань", title: "Фактура материала", bg: "art-bg-1", type: "jar", accent: "" },
+          { label: "Размеры", title: "Размерная сетка", bg: "art-bg-3", type: "bottle", accent: "", square: true },
+          { label: "Преимущества", title: "Свойства ткани", bg: "art-bg-1", type: "box", accent: "" },
+          { label: "Доп. слайд", title: "Финальный supporting slide", bg: "art-bg-3", type: "jar", accent: "" }
+        ]
+      },
+      {
+        title: "Набор для творчества",
+        meta: "Детские товары · Ozon",
+        desc: "Светлая дружелюбная серия со структурой по содержанию набора, преимуществам и рекомендациям.",
+        dark: false,
+        slides: [
+          { label: "Обложка", title: "Первая карточка", bg: "art-bg-4", type: "box", accent: "green" },
+          { label: "Состав набора", title: "Что внутри", bg: "art-bg-2", type: "jar", accent: "blue", square: true },
+          { label: "Преимущества", title: "Польза продукта", bg: "art-bg-4", type: "bottle", accent: "green" },
+          { label: "Возраст", title: "Рекомендации", bg: "art-bg-2", type: "box", accent: "blue" },
+          { label: "Доп. слайд", title: "Поддержка выбора", bg: "art-bg-4", type: "jar", accent: "green" }
+        ]
+      }
+    ];
+
+    const modal = document.getElementById("caseModal");
+    const modalArt = document.getElementById("modalArt");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalThumbs = document.getElementById("modalThumbs");
+    const closeBtn = document.getElementById("modalClose");
+    const nextBtn = document.getElementById("nextSlide");
+    const prevBtn = document.getElementById("prevSlide");
+
+    let currentCase = 0;
+    let currentSlide = 0;
+
+    function buildArt(slide, darkCase = false) {
+      const accentClass = slide.accent ? slide.accent : "";
+      const badgeClass = darkCase && slide.bg === "art-bg-dark" ? "slide-badge dark-badge" : "slide-badge";
+      const gridClass = slide.bg === "art-bg-dark" ? '<div class="art-grid dark"></div>' : slide.bg !== "art-bg-dark" ? '<div class="art-grid"></div>' : '';
+      return `
+        <div class="slide-art ${slide.bg}" style="height:100%; aspect-ratio: 4 / 5;">
+          ${gridClass}
+          <span class="${badgeClass}">${slide.label}</span>
+          <div class="product-obj ${slide.type} ${accentClass}"></div>
+          <div class="mini-card ${darkCase && slide.bg === "art-bg-dark" ? "dark" : ""}" style="right: 14px; bottom: 14px;">
+            <div class="mini-lines"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderModal(caseIndex, slideIndex) {
+      const caseItem = casesData[caseIndex];
+      const slide = caseItem.slides[slideIndex];
+
+      modalTitle.textContent = caseItem.title;
+      modalMeta.textContent = caseItem.meta;
+      modalDesc.textContent = caseItem.desc;
+      modalArt.innerHTML = buildArt(slide, caseItem.dark);
+
+      modalThumbs.innerHTML = caseItem.slides.map((item, index) => `
+        <div class="thumb ${index === slideIndex ? "active" : ""}">
+          <button type="button" data-thumb="${index}" aria-label="Открыть слайд ${index + 1}">
+            ${buildArt(item, caseItem.dark)}
+          </button>
+        </div>
+      `).join("");
+
+      modalThumbs.querySelectorAll("[data-thumb]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentSlide = Number(btn.dataset.thumb);
+          renderModal(currentCase, currentSlide);
+        });
+      });
+    }
+
+    function openModal(caseIndex) {
+      currentCase = caseIndex;
+      currentSlide = 0;
+      renderModal(currentCase, currentSlide);
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".case-card").forEach(card => {
+      const index = Number(card.dataset.case);
+      const trigger = card.querySelector(".open-case");
+      trigger.addEventListener("click", () => openModal(index));
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modal.classList.contains("open")) return;
+
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowRight") {
+        const total = casesData[currentCase].slides.length;
+        currentSlide = (currentSlide + 1) % total;
+        renderModal(currentCase, currentSlide);
+      }
+      if (e.key === "ArrowLeft") {
+        const total = casesData[currentCase].slides.length;
+        currentSlide = (currentSlide - 1 + total) % total;
+        renderModal(currentCase, currentSlide);
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const total = casesData[currentCase].slides.length;
+      currentSlide = (currentSlide + 1) % total;
+      renderModal(currentCase, currentSlide);
+    });
+
+    prevBtn.addEventListener("click", () => {
+      const total = casesData[currentCase].slides.length;
+      currentSlide = (currentSlide - 1 + total) % total;
+      renderModal(currentCase, currentSlide);
+    });
+  </script>
+</body>
+</html>
